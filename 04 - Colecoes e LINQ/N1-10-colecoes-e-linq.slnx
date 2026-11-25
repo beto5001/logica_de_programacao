@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="01_IntroducaoColecoes/01_IntroducaoColecoes.csproj" />
+  <Project Path="02_OperacoesColecoes/02_OperacoesColecoes.csproj" />
+  <Project Path="03_FluxoColecoes/03_FluxoColecoes.csproj" />
+  <Project Path="04_Linq/04_Linq.csproj" />
+  <Project Path="05_Strings/05_Strings.csproj" />
+  <Project Path="06_ExpressoesRegulares/06_ExpressoesRegulares.csproj" />
+  <Project Path="07_Serializacao/07_Serializacao.csproj" />
+</Solution>

@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/02 - Verificacao de meia entrada/">
+    <Project Path="02 - Verificacao de meia entrada/02_verificacao_meia_entrada.csproj" />
+  </Folder>
+  <Project Path="01 - Logica/01_logica_de_programacao.csproj" />
+</Solution>
