@@ -1,5 +1,15 @@
 ﻿using System.Collections;
 
+
+//A diferença entre Arrays e Listas em C#, incluindo suas capacidades de redimensionamento.
+//O uso de Generics para garantir segurança de tipo em coleções no C#.
+//A utilização do foreach para simplificar a iteração sobre coleções.
+//O uso do yield para criar iteradores de forma concisa e eficiente no C#.
+//A implementação de classes iteráveis personalizadas com as interfaces IEnumerable<T> e IEnumerator<T>.
+//A importância de métodos como MoveNext, Reset e Current para gerenciar iterações.
+//Como encapsular lógica utilizando métodos para melhorar a organização do código.
+//O impacto positivo do yield na performance e otimização de memória ao lidar com coleções grandes.
+
 DiasDaSemana diasDaSemana = new();
 
 List<Produto> carrinho =
@@ -144,3 +154,5 @@ class DiasDaSemanaEnumerator : IEnumerator<string>
         posicao = -1;
     }
 }
+
+
