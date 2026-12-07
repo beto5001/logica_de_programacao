@@ -9,7 +9,7 @@ List<Produto> carrinho =
     //"Domingo"
 ];
 
-PercorrendoComEnumerator();
+
 
 void PercorrendoDiasDaSemana()
 {
@@ -17,6 +17,49 @@ void PercorrendoDiasDaSemana()
     {
         Console.WriteLine(dia);
     }
+}
+
+IEnumerable<int> pares = NumerosParesComYield(10000);
+int contador = 0;
+
+foreach (int par in pares)
+{
+    contador++;
+    Console.WriteLine($"Contando: {par}");
+
+    if (contador > 200)
+        break;
+}
+
+
+IEnumerable<int> NumerosParesComYield(int limite)
+{
+    int i = 0;
+    while (true)
+    {
+        Console.WriteLine($"Processando elemento {i}...");
+        yield return i * 2;
+        
+        if (i > 100)
+        {
+            Console.WriteLine("Saindo do Enumerator");
+            yield break;
+        }
+
+        i++;
+    }
+}
+
+IEnumerable<int> NumerosParesSemYield(int limite)
+{
+    List<int> lista = [];
+
+    for (int i = 0; i < limite; i++)
+    {
+        Console.WriteLine($"Processando elemento {i}...");
+        lista.Add(i * 2);
+    }
+    return lista;
 }
 
 void PercorrendoComEnumerator()
