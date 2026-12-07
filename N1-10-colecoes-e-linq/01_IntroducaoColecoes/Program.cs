@@ -9,6 +9,7 @@ List<Produto> carrinho =
     //"Domingo"
 ];
 
+PercorrendoComEnumerator();
 
 void PercorrendoDiasDaSemana()
 {
@@ -20,10 +21,10 @@ void PercorrendoDiasDaSemana()
 
 void PercorrendoComEnumerator()
 {
-    var enumerator = diasDaSemana.GetEnumerator();
+    IEnumerator<string> enumerator = diasDaSemana.GetEnumerator();
     while (enumerator.MoveNext())
     {
-        var dia = enumerator.Current;
+        string dia = enumerator.Current;
         Console.WriteLine(dia);
     }
 }
@@ -61,7 +62,13 @@ class DiasDaSemana : IEnumerable<string>
 {
     public IEnumerator<string> GetEnumerator()
     {
-        return new DiasDaSemanaEnumerator();
+        yield return "Domingo";
+        yield return "Segunda";
+        yield return "Terça";
+        yield return "Quarta";
+        yield return "Quinta";
+        yield return "Sexta";
+        yield return "Sábado";
     }
 
     IEnumerator IEnumerable.GetEnumerator()
