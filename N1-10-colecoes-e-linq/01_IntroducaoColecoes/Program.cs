@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-ArrayList diasDaSemana = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+DiasDaSemana diasDaSemana = new();
 
 List<Produto> carrinho =
 [
@@ -9,6 +9,24 @@ List<Produto> carrinho =
     //"Domingo"
 ];
 
+
+void PercorrendoDiasDaSemana()
+{
+    foreach (string dia in diasDaSemana)
+    {
+        Console.WriteLine(dia);
+    }
+}
+
+void PercorrendoComEnumerator()
+{
+    var enumerator = diasDaSemana.GetEnumerator();
+    while (enumerator.MoveNext())
+    {
+        var dia = enumerator.Current;
+        Console.WriteLine(dia);
+    }
+}
 
 void AcessandoPorIndice()
 {
@@ -36,4 +54,43 @@ class Produto
 {
     public string Nome { get; set; }
     public double Preco { get; set; }
+}
+
+
+class DiasDaSemana : IEnumerable<string>
+{
+    public IEnumerator<string> GetEnumerator()
+    {
+        return new DiasDaSemanaEnumerator();
+    }
+
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
+    }
+}
+
+class DiasDaSemanaEnumerator : IEnumerator<string>
+{
+    private int posicao = -1;
+    private string[] dias = { "Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado" };
+
+    public string Current => dias[posicao];
+
+    object IEnumerator.Current => Current;
+
+    public void Dispose()
+    {
+    }
+
+    public bool MoveNext()
+    {
+        posicao++;
+        return posicao < dias.Length;
+    }
+
+    public void Reset()
+    {
+        posicao = -1;
+    }
 }
