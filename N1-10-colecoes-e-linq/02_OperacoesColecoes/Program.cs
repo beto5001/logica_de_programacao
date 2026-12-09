@@ -19,11 +19,22 @@ Funcoes que vamos implementar:
 // [x] Tocar uma musica aleatoria da playlist
 // [x] Reordenar musicas segundo alguma logica especifica (ex. duracao)
 // [x] Uma playlist nao pode ter musicas repetidas
-// [ ] Exibir as 10 musicas mais tocadas em todas as playlists (ranking)
-// [ ] Player de musica com:
-// [ ] - Fila de reproducao (para musicas avulsas e/ou playlists)
-// [ ] - Historico de reproducao
+// [X] Exibir as 3 musicas mais tocadas em todas as playlists (ranking)
+// [x] Player de musica com:
+// [x] - Fila de reproducao (para musicas avulsas e/ou playlists)
+// [x] - Historico de reproducao
 */
+
+
+//A criar e gerenciar coleções em C# utilizando ICollection<T>, List, HashSet, Queue e Stack.
+//A implementar e sobrescrever métodos para manipular listas, incluindo busca, adição e remoção de elementos.
+//A utilizar interfaces como IComparable e IComparer<T> para definir lógica de ordenação e comparação.
+//A adotar estruturas de HashSet para evitar duplicação, implementando Equals e GetHashCode.
+//A integrar dicionários para rastrear e contar aparições de itens, permitindo análise quantitativa.
+//A implementar uma fila de reprodução utilizando Queue, aplicando conceitos de FIFO.
+//A criar históricos de reprodução com Stack, aplicando conceitos de LIFO.
+//A utilizar técnicas de interpolação de strings para criação de saídas dinâmicas e formatadas.
+
 
 using System.Collections;
 
@@ -42,13 +53,99 @@ rockNacional.Add(musica4);
 rockNacional.Add(musica5);
 rockNacional.Add(musica5);
 rockNacional.Add(new Musica { Titulo = "Eduardo e Mônica", Artista = "Legião Urbana", Duracao = 530 });
+//ExibirPlaylist(rockNacional);
+
+Playlist legiaoUrbana = new() { Nome = "Mais populares da Legião" };
+legiaoUrbana.Add(musica1);
+legiaoUrbana.Add(musica2);
+legiaoUrbana.Add(musica4);
+legiaoUrbana.Add(musica5);
+//ExibirPlaylist(legiaoUrbana);
+
+PlayerDeMusica player = new();
+player.AdicionarNaFIla(musica1);
+player.AdicionarNaFIla(rockNacional);
+
+ExibirFila(player);
+
+Musica? proxima = player.ProximaMusicaDaFila();
+if (proxima is not null)
+    Console.WriteLine($"Tocando a musica {proxima.Titulo}...");
+else
+    Console.WriteLine("Fila de reprodução vazia!");
+
+ExibirFila(player);
+ExibirHistorico(player);
+
+Musica? anterior = player.MusicaAnterior();
+if (anterior is not null)
+    Console.WriteLine($"Tocando a musica {anterior.Titulo}...");
+else
+    Console.WriteLine("Fila de reprodução vazia!");
+
+ExibirHistorico(player);
 
 
-ExibirPlaylist(rockNacional);
+void ExibirHistorico(PlayerDeMusica player)
+{
+    Console.WriteLine($"\nExibindo o histórico:");
+    foreach (var musica in player.Historico())
+    {
+        Console.WriteLine($"\t - {musica.Titulo}");
+    }
+}
 
+void ExibirFila(PlayerDeMusica player)
+{
+    Console.WriteLine($"\nExibindo a fila de reprodução:");
+    foreach (var musica in player.Fila())
+    {
+        Console.WriteLine($"{'\t'} - {musica.Titulo}");
+    }
+}
 
+void ExibirMaisTocadas(Playlist playlist1, Playlist playlist2)
+{
+    // Inicializamos o dicionário para armazenar a contagem das músicas
+    Dictionary<Musica, int> ranking = [];
 
+    // Adicionamos as músicas da primeira playlist ao dicionário
+    foreach (Musica musica in playlist1)
+    {
+        ranking.Add(musica, 1);
+    }
 
+    // Verificamos e atualizamos a contagem das músicas da segunda playlist
+    foreach (Musica musica in playlist2)
+    {
+        if (ranking.TryGetValue(musica, out int contagem))
+        {
+            contagem++;
+            ranking[musica] = contagem;
+        }
+        else
+        {
+            ranking[musica] = 1;
+        }
+    }
+
+    // Convertendo o dicionário em uma lista para ordenação
+    List<KeyValuePair<Musica, int>> top = [.. ranking];
+
+    // Ordenamos a lista pela contagem
+    top.Sort(new PorContagem());
+
+    // Exibimos as top 3 músicas mais incluídas nas playlists
+    Console.WriteLine("\nTop 3 músicas mais incluídas nas playlists:");
+    int contador = 1;
+
+    foreach (KeyValuePair<Musica, int> par in top)
+    {
+        Console.WriteLine($"\t - {par.Key.Titulo}");
+        contador++;
+        if (contador > 3) break;
+    }
+}
 
 
 void ExibirPlaylist(Playlist playlist)
@@ -85,6 +182,14 @@ static void ExibirMusicaAleatoria(Playlist rockNacional)
     else
     {
         Console.WriteLine("Playlist vazia!");
+    }
+}
+
+class PorContagem : IComparer<KeyValuePair<Musica, int>>
+{
+    public int Compare(KeyValuePair<Musica, int> x, KeyValuePair<Musica, int> y)
+    {
+        return y.Value.CompareTo(x.Value);
     }
 }
 
@@ -220,5 +325,53 @@ class Playlist : ICollection<Musica>
     public void OrdenarPorArtista()
     {
         lista.Sort(new PorArtista());
+    }
+}
+
+class PlayerDeMusica
+{
+    private Queue<Musica> fila = []; // FIFO - First In, First Out
+    private Stack<Musica> pilha = new(); //LIFO - Last In, First Out
+
+    public void AdicionarNaFIla(Musica musica)
+    {
+        fila.Enqueue(musica);
+    }
+
+    public void AdicionarNaFIla(Playlist playlist)
+    {
+        foreach (var musica in playlist)
+            AdicionarNaFIla(musica);
+    }
+
+    public IEnumerable<Musica> Fila()
+    {
+        foreach (var musica in fila)
+            yield return musica;
+    }
+
+    public Musica? ProximaMusicaDaFila()
+    {
+        if (fila.Count == 0) 
+            return null;
+
+        Musica musica = fila.Dequeue();
+        pilha.Push(musica);
+
+        return musica;
+    }
+
+    public Musica? MusicaAnterior()
+    {
+        if (pilha.Count == 0) 
+            return null;
+
+        return pilha.Pop();
+    }
+
+    public IEnumerable<Musica> Historico()
+    {
+        foreach (Musica musica in pilha)
+            yield return musica;
     }
 }
