@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="01_IntroducaoBibliotecas/01_IntroducaoBibliotecas.csproj" />
+  <Project Path="02_Criando_Biblioteca/02_Criando_Biblioteca.csproj" Id="0ae69d3c-13ae-47e9-b387-c56f00771154" />
+  <Project Path="ReportGenerator/ReportGenerator.csproj" Id="e4d3e328-077e-4757-8ed0-a975675d513c" />
+</Solution>
