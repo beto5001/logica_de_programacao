@@ -1,15 +1,11 @@
-﻿using System.Text;
+﻿using ReportGenerator.Util;
+using System.Text;
 
-namespace ReportGenerator;
+namespace ReportGenerator.Generators;
 
-public class CSVReporterGenerator(List<Dictionary<string, string>> input) : IReportGenerator
+public class CSVReporterGenerator(List<Dictionary<string, string>> input) : ReportGeneratorBase(input)
 {
-    public List<Dictionary<string, string>> Input { get; set; } = input;
-    public string Title { get; set; }
-    public string HeadLine { get; set; }
-    public string FooterLine { get; set; }
-
-    public string GenerateReport()
+    public override string GenerateReport()
     {
         if (Input == null || Input.Count == 0)
         {

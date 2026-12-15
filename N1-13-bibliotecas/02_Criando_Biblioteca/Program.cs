@@ -1,4 +1,4 @@
-﻿using ReportGenerator;
+﻿using ReportGenerator.Generators;
 
 List<Dictionary<string, string>> data = new()
 {

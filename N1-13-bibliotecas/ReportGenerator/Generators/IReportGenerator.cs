@@ -1,4 +1,4 @@
-﻿namespace ReportGenerator;
+﻿namespace ReportGenerator.Generators;
 
 /// <summary>
 /// Defines the contract for generating reports with customizable input, title, headline, and footer.

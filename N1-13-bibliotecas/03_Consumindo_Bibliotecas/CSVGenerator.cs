@@ -1,6 +1,6 @@
 ﻿namespace _03_Consumindo_Bibliotecas;
 
-using ReportGenerator;
+using ReportGenerator.Generators;
 
 internal class CSVGenerator(List<Dictionary<string, string>> input) : CSVReporterGenerator(input)
 {

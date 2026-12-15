@@ -1,4 +1,4 @@
-﻿namespace ReportGenerator;
+﻿namespace ReportGenerator.Util;
 
 internal class DateFormatter : IDataFormatter
 {
