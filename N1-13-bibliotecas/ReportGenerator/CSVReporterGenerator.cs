@@ -45,6 +45,9 @@ public class CSVReporterGenerator(List<Dictionary<string, string>> input) : IRep
             report.AppendLine(FooterLine);
         }
 
+        DateFormatter dateFormatter = new();
+        report.Append(dateFormatter.FormatData(DateTime.Now.ToString()));
+
         File.WriteAllText("report.csv", report.ToString(), Encoding.UTF8);
 
         return Path.GetFullPath("report.csv");

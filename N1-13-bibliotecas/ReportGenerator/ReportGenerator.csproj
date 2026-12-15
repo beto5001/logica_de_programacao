@@ -1,9 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <AssemblyTitle>ReportGenerator</AssemblyTitle>
+    <Title>Report Generator</Title>
+    <Company>Alura</Company>
+    <Authors>Curso Alura</Authors>
+    <Version>1.1.2</Version>
+    <Description>Biblioteca de geração de relatórios</Description>
   </PropertyGroup>
 
 </Project>
